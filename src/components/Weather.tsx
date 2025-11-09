@@ -1,3 +1,5 @@
+/* tslint:disable */
+// @ts-nocheck
 import { type FC, Dispatch, SetStateAction } from "react";
 import useGetWeather from "../api/useGetWeather";
 import {

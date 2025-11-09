@@ -4,6 +4,10 @@ table {
   margin-top: 12px;
 }
 
+thead {
+  font-weight: bold;
+}
+
 th,
 td {
   border: 1px solid #000;
