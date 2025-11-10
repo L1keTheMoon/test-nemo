@@ -9,9 +9,9 @@ export default function useGetWeather({ lat, long, variables }: WetherQueryParam
   useEffect(() => {
     setIsLoading(true);
     setIsError(false);
-    console.log(variables);
+    const abortController = new AbortController();
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${long}&daily=${variables.join(",")}&timezone=Europe/Moscow&past_days=0`;
-    fetch(url, { method: "GET" })
+    fetch(url, { method: "GET", signal: abortController.signal })
       .then((resp) => {
         if (resp.ok) {
           return resp.json();
@@ -25,6 +25,8 @@ export default function useGetWeather({ lat, long, variables }: WetherQueryParam
         setIsError(true);
       })
       .finally(() => setIsLoading(false));
+
+    return () => abortController.abort();
   }, [variables, lat, long]);
 
   return { weather, isLoading, isError };
